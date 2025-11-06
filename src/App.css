@@ -1,0 +1,89 @@
+/* General page styling */
+body {
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+  background-color: #f4f6f8;
+  color: #333;
+}
+
+/* Main container */
+.container {
+  width: 100%;
+  padding: 40px 20px;
+  text-align: center;
+}
+
+/* Title styling */
+.title {
+  font-size: 2.5rem;
+  margin-bottom: 30px;
+  color: #2c3e50;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+/* Horizontal car list (no wrapping on PC) */
+.car-list {
+  display: flex;
+  flex-wrap: nowrap; /* stays horizontal */
+  overflow-x: auto;  /* allows scrolling if too wide */
+  gap: 30px;
+  padding: 20px 0;
+  justify-content: flex-start;
+  scroll-behavior: smooth;
+}
+
+/* Optional: hide scrollbar for a cleaner look */
+.car-list::-webkit-scrollbar {
+  display: none;
+}
+
+/* Each car card */
+.car-card {
+  flex: 0 0 auto; /* keeps fixed width */
+  width: 320px;
+  background-color: #fff;
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.car-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+}
+
+/* Image */
+.car-image {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+}
+
+/* Car name */
+.car-name {
+  font-size: 1.3rem;
+  margin: 15px 20px 10px;
+  color: #2c3e50;
+}
+
+/* Description */
+.car-description {
+  font-size: 0.95rem;
+  margin: 0 20px 20px;
+  color: #555;
+  line-height: 1.5;
+}
+
+/* Responsive tweak for small screens */
+@media (max-width: 768px) {
+  .car-list {
+    flex-wrap: wrap; /* stack on mobile */
+    justify-content: center;
+  }
+
+  .car-card {
+    width: 90%;
+  }
+}
